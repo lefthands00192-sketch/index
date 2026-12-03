@@ -265,7 +265,8 @@
         var hd = (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) ? e.webkitCompassHeading : null;
         try {
           sens.to.postMessage({ app: 'class25', type: 'ori', alpha: e.alpha, beta: e.beta, gamma: e.gamma,
-                                absolute: e.type === 'deviceorientationabsolute' || e.absolute === true, heading: hd }, sens.origin);
+                                absolute: e.type === 'deviceorientationabsolute' || e.absolute === true, heading: hd,
+                                angle: (screen.orientation && screen.orientation.angle) || window.orientation || 0 }, sens.origin);   // [추가] 화면 회전 각도도 같이 (태블릿 방향 맞추기)
         } catch (err) {}
       }
       function sensListen() {
